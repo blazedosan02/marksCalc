@@ -718,7 +718,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     private void Button1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button1ActionPerformed
         // TODO add your handling code here:
 
-        displayTextField.setText(getTextFieldEntry() + "1");
+        setFormattedDisplay(getTextFieldEntry() + "1");
 
         performCalculationButton("");
 
@@ -729,7 +729,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void Button2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button2ActionPerformed
         // TODO add your handling code here:
-        displayTextField.setText(getTextFieldEntry() + "2");
+        setFormattedDisplay(getTextFieldEntry() + "2");
 
         performCalculationButton("");
 
@@ -738,7 +738,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void Button3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button3ActionPerformed
         // TODO add your handling code here:
-        displayTextField.setText(getTextFieldEntry() + "3");
+        setFormattedDisplay(getTextFieldEntry() + "3");
 
         performCalculationButton("");
 
@@ -747,7 +747,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void Button4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button4ActionPerformed
         // TODO add your handling code here:
-        displayTextField.setText(getTextFieldEntry() + "4");
+        setFormattedDisplay(getTextFieldEntry() + "4");
 
         performCalculationButton("");
 
@@ -756,7 +756,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void Button5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button5ActionPerformed
         // TODO add your handling code here:
-        displayTextField.setText(getTextFieldEntry() + "5");
+        setFormattedDisplay(getTextFieldEntry() + "5");
 
         performCalculationButton("");
 
@@ -765,7 +765,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void Button7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button7ActionPerformed
         // TODO add your handling code here:
-        displayTextField.setText(getTextFieldEntry() + "7");
+        setFormattedDisplay(getTextFieldEntry() + "7");
 
         performCalculationButton("");
 
@@ -774,7 +774,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void Button8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button8ActionPerformed
         // TODO add your handling code here:
-        displayTextField.setText(getTextFieldEntry() + "8");
+        setFormattedDisplay(getTextFieldEntry() + "8");
 
         performCalculationButton("");
 
@@ -783,7 +783,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void Button9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button9ActionPerformed
         // TODO add your handling code here:
-        displayTextField.setText(getTextFieldEntry() + "9");
+        setFormattedDisplay(getTextFieldEntry() + "9");
 
         performCalculationButton("");
 
@@ -792,7 +792,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void Button0ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button0ActionPerformed
         // TODO add your handling code here:
-        displayTextField.setText(getTextFieldEntry() + "0");
+        setFormattedDisplay(getTextFieldEntry() + "0");
 
         performCalculationButton("");
 
@@ -802,12 +802,10 @@ public class calcMainFrame extends javax.swing.JFrame {
     private void PeriodButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PeriodButtonActionPerformed
         // TODO add your handling code here:
 
-        if (displayTextField.getText().equals("0")) {
-
-            displayTextField.setText("0.");
-
+        if (displayTextField.getText().replace(",", "").equals("0")) {
+            setFormattedDisplay("0.");
         } else {
-            displayTextField.setText(getTextFieldEntry() + ".");
+            setFormattedDisplay(getTextFieldEntry() + ".");
         }
 
         performCalculationButton("");
@@ -821,14 +819,15 @@ public class calcMainFrame extends javax.swing.JFrame {
 
         getKeyDisplay(evt);
 
-        if (displayTextField.getText().matches(basiCalculationRegex)) {
+        String plainText = displayTextField.getText().replace(",", "");
+        if (plainText.matches(basiCalculationRegex)) {
             Calculate(false);
         }
 
     }//GEN-LAST:event_displayTextFieldKeyReleased
 
     private void Button6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button6ActionPerformed
-        displayTextField.setText(getTextFieldEntry() + "6");
+        setFormattedDisplay(getTextFieldEntry() + "6");
 
         performCalculationButton("");
 
@@ -837,7 +836,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void PlusButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PlusButtonActionPerformed
 
-        displayTextField.setText(getTextFieldEntry() + "+");
+        setFormattedDisplay(getTextFieldEntry() + "+");
 
         performCalculationButton("+");
 
@@ -848,7 +847,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void MinusButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MinusButtonActionPerformed
 
-        displayTextField.setText(getTextFieldEntry() + "-");
+        setFormattedDisplay(getTextFieldEntry() + "-");
 
         performCalculationButton("-");
 
@@ -857,7 +856,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void TimesButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TimesButtonActionPerformed
 
-        displayTextField.setText(getTextFieldEntry() + "*");
+        setFormattedDisplay(getTextFieldEntry() + "*");
 
         performCalculationButton("*");
 
@@ -866,7 +865,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void DivisionButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DivisionButtonActionPerformed
 
-        displayTextField.setText(getTextFieldEntry() + "/");
+        setFormattedDisplay(getTextFieldEntry() + "/");
 
         performCalculationButton("/");
 
@@ -877,25 +876,18 @@ public class calcMainFrame extends javax.swing.JFrame {
 
         //The previous validation prevents the equals key from setting to blank if no operation is made
         if (!displayTextField.getText().equals("") && !resultDisplay.getText().equals("")) {
-
-            String unformattedString = resultDisplay.getText().replace(",", ""); //Takes the commas away
-
-            //The previous validation prevents the enter key from setting to blank if no operation is made
-            displayTextField.setText(unformattedString);
-
+            String unformattedString = resultDisplay.getText().replace(",", "");
+            setFormattedDisplay(unformattedString);
             resultDisplay.setText("");
-
         }
-
         displayTextField.requestFocus();
 
     }//GEN-LAST:event_EqualsButtonActionPerformed
 
     private void ClearButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClearButtonActionPerformed
 
-        displayTextField.setText("0");
+        setFormattedDisplay("0");
         resultDisplay.setText("");
-
         displayTextField.requestFocus();
 
     }//GEN-LAST:event_ClearButtonActionPerformed
@@ -908,11 +900,11 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_aboutMenuActionPerformed
 
     private void PercentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PercentButtonActionPerformed
-        // TODO add your handling code here:
 
         createFilteredField(displayTextField);
 
-        if (displayTextField.getText().matches(basiCalculationRegex)) {
+        String plainText = displayTextField.getText().replace(",", "");
+        if (plainText.matches(basiCalculationRegex)) {
             Calculate(true);
         }
 
@@ -920,11 +912,11 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void BackspaceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackspaceButtonActionPerformed
 
-        String currentText = displayTextField.getText();
+        String currentText = getTextFieldEntry();
 
-        if (!currentText.isEmpty() && !currentText.equals("0")) {
+        if (!currentText.isEmpty()) {
             String updatedText = currentText.substring(0, currentText.length() - 1);
-            displayTextField.setText(updatedText.isEmpty() ? "0" : updatedText);
+            setFormattedDisplay(updatedText.isEmpty() ? "0" : updatedText);
             resultDisplay.setText("");
         }
 
@@ -943,7 +935,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     public void Calculate(boolean isPercentage) {
 
-        String input = displayTextField.getText();
+        String input = displayTextField.getText().replace(",", "");
         char[] inputArray = input.toCharArray();
 
         BigDecimal operand1 = null;
@@ -1057,13 +1049,10 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     public String getTextFieldEntry() {
 
-        String currentText = displayTextField.getText();
-
+        String currentText = displayTextField.getText().replace(",", "");
         if (currentText.equals("0")) {
-
-            currentText = "";
+            return "";
         }
-
         return currentText;
     }
 
@@ -1071,13 +1060,13 @@ public class calcMainFrame extends javax.swing.JFrame {
 
         char keyChar = evt.getKeyChar();
         int keyCode = evt.getKeyCode();
-        String displayText = displayTextField.getText();
+        String displayText = displayTextField.getText().replace(",", "");
         String resultText = resultDisplay.getText().replace(",", "");
 
         // Handle Enter
         if (keyChar == KeyEvent.VK_ENTER) {
             if (!displayText.isEmpty() && !resultText.isEmpty()) {
-                displayTextField.setText(resultText);
+                setFormattedDisplay(resultText);
                 resultDisplay.setText("");
             }
             return;
@@ -1092,15 +1081,15 @@ public class calcMainFrame extends javax.swing.JFrame {
         // Handle basic operators
         if ("+-*/".indexOf(keyChar) >= 0) {
             if (!resultText.isEmpty()) {
-                displayTextField.setText(resultText);
+                setFormattedDisplay(resultText);
             }
-            displayTextField.setText(getTextFieldEntry() + keyChar);
+            setFormattedDisplay(getTextFieldEntry() + keyChar);
             return;
         }
 
         // Handle decimal
         if (keyChar == '.' && "0".equals(displayText)) {
-            displayTextField.setText("0.");
+            setFormattedDisplay("0.");
             return;
         }
 
@@ -1111,41 +1100,41 @@ public class calcMainFrame extends javax.swing.JFrame {
         }
 
         // Default case (append key)
-        displayTextField.setText(getTextFieldEntry() + keyChar);
-
+        setFormattedDisplay(getTextFieldEntry() + keyChar);
     }
 
     private void handlePaste() {
-        displayTextField.setText(getTextFieldEntry());
+
+        setFormattedDisplay(getTextFieldEntry());
         try {
             Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
             String data = (String) clipboard.getData(DataFlavor.stringFlavor);
-            displayTextField.setText(displayTextField.getText() + data);
+            if (data != null) {
+                String plainCurrent = displayTextField.getText().replace(",", "");
+                setFormattedDisplay(plainCurrent + data.replace(",", "").trim());
+            }
         } catch (UnsupportedFlavorException | IOException ex) {
             ex.printStackTrace();
         }
     }
 
     private void handleBackspace(String text) {
-        if (!text.isEmpty() && !"0".equals(text)) {
-            String updated = text.substring(0, text.length() - 1);
-            displayTextField.setText(updated.isEmpty() ? "0" : updated);
+
+        String plainText = text.replace(",", "");
+        if (!plainText.isEmpty() && !"0".equals(plainText)) {
+            String updated = plainText.substring(0, plainText.length() - 1);
+            setFormattedDisplay(updated.isEmpty() ? "0" : updated);
             resultDisplay.setText("");
         }
     }
 
     public void moveResultToDisplayButton(String operatorButton) {
 
-        //Logic for setting moving the result to the main display when an operator is pressed for a button
         if ("+-*/".contains(operatorButton) && !operatorButton.equals("")) {
-
             if (!resultDisplay.getText().equals("")) {
-
                 String cleanedResult = resultDisplay.getText().replace(",", "");
-                displayTextField.setText(cleanedResult + operatorButton);
-
+                setFormattedDisplay(cleanedResult + operatorButton);
             }
-
         }
 
     }
@@ -1177,12 +1166,11 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
 
             private boolean isValidExpression(String text) {
-                // Ensure the entire text matches a valid arithmetic expression
-                return text.matches("(([0-9]+(\\.[0-9]*)?)|([+\\-*/]))*")
+                return text.matches("(([0-9,]+(\\.[0-9]*)?)|([+\\-*/]))*")
                         && !text.matches(".*[+\\-*/]{2,}.*") // No consecutive operators
                         && !text.matches(".*\\d*\\.\\d*\\..*") // No multiple periods in one number
                         && !text.matches("^[+\\*/].*") // No leading operator
-                        && !text.matches(".*\\.[+\\-*/].*");     // Period must be followed by a digit
+                        && !text.matches(".*\\.[+\\-*/].*"); // Period must be followed by a digit
             }
         });
     }
@@ -1193,9 +1181,77 @@ public class calcMainFrame extends javax.swing.JFrame {
 
         moveResultToDisplayButton(operatorButton);
 
-        if (displayTextField.getText().matches(basiCalculationRegex)) {
+        String plainText = displayTextField.getText().replace(",", "");
+        if (plainText.matches(basiCalculationRegex)) {
             Calculate(false);
         }
+    }
+
+    private String formatDisplayWithCommas(String expr) {
+        if (expr == null || expr.isEmpty()) {
+            return "0";
+        }
+
+        NumberFormat intFormatter = NumberFormat.getIntegerInstance(Locale.US);
+        StringBuilder out = new StringBuilder();
+        StringBuilder token = new StringBuilder();
+
+        for (int i = 0; i < expr.length(); i++) {
+            char c = expr.charAt(i);
+            boolean unaryMinus = (c == '-') && (i == 0 || "+-*/".indexOf(expr.charAt(i - 1)) >= 0);
+
+            if (Character.isDigit(c) || c == '.' || unaryMinus) {
+                token.append(c);
+            } else {
+                if (token.length() > 0) {
+                    out.append(formatSingleNumber(token.toString(), intFormatter));
+                    token.setLength(0);
+                }
+                out.append(c);
+            }
+        }
+
+        if (token.length() > 0) {
+            out.append(formatSingleNumber(token.toString(), intFormatter));
+        }
+
+        return out.toString();
+    }
+
+    private String formatSingleNumber(String token, NumberFormat intFormatter) {
+        if ("-".equals(token)) {
+            return "-";
+        }
+
+        boolean neg = token.startsWith("-");
+        String body = neg ? token.substring(1) : token;
+        int dot = body.indexOf('.');
+        String intPart = (dot >= 0) ? body.substring(0, dot) : body;
+        String decPart = (dot >= 0) ? body.substring(dot + 1) : null;
+
+        String formattedInt = intPart;
+        if (!intPart.isEmpty()) {
+            try {
+                formattedInt = intFormatter.format(new BigInteger(intPart));
+            } catch (NumberFormatException ignored) {
+                formattedInt = intPart;
+            }
+        }
+
+        StringBuilder sb = new StringBuilder();
+        if (neg) {
+            sb.append('-');
+        }
+        sb.append(formattedInt);
+        if (dot >= 0) {
+            sb.append('.').append(decPart);
+        }
+        return sb.toString();
+    }
+
+    private void setFormattedDisplay(String rawExpr) {
+        String clean = (rawExpr == null || rawExpr.isEmpty()) ? "0" : rawExpr.replace(",", "");
+        displayTextField.setText(formatDisplayWithCommas(clean));
     }
 
     public static void main(String args[]) {
