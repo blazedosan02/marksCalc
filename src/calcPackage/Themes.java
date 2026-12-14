@@ -96,4 +96,43 @@ public class Themes extends calcMainFrame {
         
     }
     
+    public void DarkTheme() {
+
+    // displayTextField setup [51,51,51] with white text
+    changeTextFieldPropertiesUI(calFrame.getDisplayTextField(), 51, 51, 51, Color.WHITE);
+
+    // resultDisplay setup [51,51,51] with white text
+    changeTextFieldPropertiesUI(calFrame.getResultDisplay(), 51, 51, 51, Color.WHITE);
+
+    // Clear button [255,102,0] with white text
+    changeButtonPropertiesUI(calFrame.getClearButton(), 255, 102, 0, Color.WHITE);
+
+    // Equals button [51,51,255] with white text
+    changeButtonPropertiesUI(calFrame.getEqualsButton(), 51, 51, 255, Color.WHITE);
+
+    // Top-row & operator buttons [51,51,51] with white text
+    changeButtonPropertiesUI(calFrame.getPercentButton(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getDivisionButton(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getBackspaceButton(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getTimesButton(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getMinusButton(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getPlusButton(), 51, 51, 51, Color.WHITE);
+
+    // Number & decimal buttons [51,51,51] with white text
+    changeButtonPropertiesUI(calFrame.getButton7(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getButton8(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getButton9(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getButton4(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getButton5(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getButton6(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getButton1(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getButton2(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getButton3(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getButton0(), 51, 51, 51, Color.WHITE);
+    changeButtonPropertiesUI(calFrame.getPeriodButton(), 51, 51, 51, Color.WHITE);
+
+    // Main panel background [51,51,51]
+    calFrame.getMainPanelCalc().setBackground(new Color(51, 51, 51));
+}
+    
 }

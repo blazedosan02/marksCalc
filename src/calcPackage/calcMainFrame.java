@@ -32,6 +32,8 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     String basiCalculationRegex = "[-]*\\d+(\\.\\d+)?+[+-\\/*]\\d+(\\.\\d+)?+";
 
+    String lookAndFeel = "Metal";
+
     public String getBasiCalculationRegex() {
         return basiCalculationRegex;
     }
@@ -303,16 +305,21 @@ public class calcMainFrame extends javax.swing.JFrame {
         editMenu = new javax.swing.JMenu();
         ThemeMenu = new javax.swing.JMenu();
         DefaultThemeButton = new javax.swing.JMenuItem();
+        DarkThemeMenu = new javax.swing.JMenuItem();
+        LookAndFeelMenu = new javax.swing.JMenu();
+        MetalMenuButton = new javax.swing.JMenuItem();
+        NimbusMenuButton = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Calc");
         setResizable(false);
 
-        mainPanelCalc.setBackground(new java.awt.Color(252, 255, 255));
+        mainPanelCalc.setBackground(new java.awt.Color(51, 51, 51));
 
         displayTextField.setEditable(false);
-        displayTextField.setBackground(new java.awt.Color(252, 255, 255));
+        displayTextField.setBackground(new java.awt.Color(51, 51, 51));
         displayTextField.setFont(new java.awt.Font("Arial", 0, 36)); // NOI18N
+        displayTextField.setForeground(new java.awt.Color(255, 255, 255));
         displayTextField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         displayTextField.setText("0");
         displayTextField.setBorder(null);
@@ -322,8 +329,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button4.setBackground(new java.awt.Color(249, 249, 249));
+        Button4.setBackground(new java.awt.Color(51, 51, 51));
         Button4.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button4.setForeground(new java.awt.Color(255, 255, 255));
         Button4.setText("4");
         Button4.setMaximumSize(new java.awt.Dimension(60, 104));
         Button4.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -334,11 +342,11 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        BackspaceButton.setBackground(new java.awt.Color(102, 96, 255));
+        BackspaceButton.setBackground(new java.awt.Color(51, 51, 51));
         BackspaceButton.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BackspaceButton.setForeground(new java.awt.Color(255, 255, 255));
-        BackspaceButton.setText("<-");
-        BackspaceButton.setBorder(null);
+        BackspaceButton.setText("←");
+        BackspaceButton.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 255, 255))); // NOI18N
         BackspaceButton.setMaximumSize(new java.awt.Dimension(60, 104));
         BackspaceButton.setMinimumSize(new java.awt.Dimension(60, 104));
         BackspaceButton.setPreferredSize(new java.awt.Dimension(60, 104));
@@ -348,8 +356,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button7.setBackground(new java.awt.Color(249, 249, 249));
+        Button7.setBackground(new java.awt.Color(51, 51, 51));
         Button7.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button7.setForeground(new java.awt.Color(255, 255, 255));
         Button7.setText("7");
         Button7.setMaximumSize(new java.awt.Dimension(60, 104));
         Button7.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -360,8 +369,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button1.setBackground(new java.awt.Color(249, 249, 249));
+        Button1.setBackground(new java.awt.Color(51, 51, 51));
         Button1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button1.setForeground(new java.awt.Color(255, 255, 255));
         Button1.setText("1");
         Button1.setMaximumSize(new java.awt.Dimension(60, 104));
         Button1.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -372,8 +382,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button0.setBackground(new java.awt.Color(249, 249, 249));
+        Button0.setBackground(new java.awt.Color(51, 51, 51));
         Button0.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button0.setForeground(new java.awt.Color(255, 255, 255));
         Button0.setText("0");
         Button0.setMaximumSize(new java.awt.Dimension(60, 104));
         Button0.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -384,11 +395,11 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        ClearButton.setBackground(new java.awt.Color(102, 96, 255));
+        ClearButton.setBackground(new java.awt.Color(255, 102, 0));
         ClearButton.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         ClearButton.setForeground(new java.awt.Color(255, 255, 255));
         ClearButton.setText("C");
-        ClearButton.setBorder(null);
+        ClearButton.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 255, 255))); // NOI18N
         ClearButton.setMaximumSize(new java.awt.Dimension(60, 104));
         ClearButton.setMinimumSize(new java.awt.Dimension(60, 104));
         ClearButton.setPreferredSize(new java.awt.Dimension(60, 104));
@@ -398,11 +409,11 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        DivisionButton.setBackground(new java.awt.Color(102, 96, 255));
+        DivisionButton.setBackground(new java.awt.Color(51, 51, 51));
         DivisionButton.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         DivisionButton.setForeground(new java.awt.Color(255, 255, 255));
         DivisionButton.setText("/");
-        DivisionButton.setBorder(null);
+        DivisionButton.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 255, 255))); // NOI18N
         DivisionButton.setMaximumSize(new java.awt.Dimension(60, 104));
         DivisionButton.setMinimumSize(new java.awt.Dimension(60, 104));
         DivisionButton.setPreferredSize(new java.awt.Dimension(60, 104));
@@ -412,11 +423,11 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        PercentButton.setBackground(new java.awt.Color(102, 96, 255));
+        PercentButton.setBackground(new java.awt.Color(51, 51, 51));
         PercentButton.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         PercentButton.setForeground(new java.awt.Color(255, 255, 255));
         PercentButton.setText("%");
-        PercentButton.setBorder(null);
+        PercentButton.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 255, 255))); // NOI18N
         PercentButton.setMaximumSize(new java.awt.Dimension(60, 104));
         PercentButton.setMinimumSize(new java.awt.Dimension(60, 104));
         PercentButton.setPreferredSize(new java.awt.Dimension(60, 104));
@@ -426,8 +437,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        PeriodButton.setBackground(new java.awt.Color(249, 249, 249));
+        PeriodButton.setBackground(new java.awt.Color(51, 51, 51));
         PeriodButton.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        PeriodButton.setForeground(new java.awt.Color(255, 255, 255));
         PeriodButton.setText(".");
         PeriodButton.setMaximumSize(new java.awt.Dimension(60, 104));
         PeriodButton.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -438,8 +450,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button5.setBackground(new java.awt.Color(249, 249, 249));
+        Button5.setBackground(new java.awt.Color(51, 51, 51));
         Button5.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button5.setForeground(new java.awt.Color(255, 255, 255));
         Button5.setText("5");
         Button5.setMaximumSize(new java.awt.Dimension(60, 104));
         Button5.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -450,8 +463,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button2.setBackground(new java.awt.Color(249, 249, 249));
+        Button2.setBackground(new java.awt.Color(51, 51, 51));
         Button2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button2.setForeground(new java.awt.Color(255, 255, 255));
         Button2.setText("2");
         Button2.setMaximumSize(new java.awt.Dimension(60, 104));
         Button2.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -462,8 +476,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button8.setBackground(new java.awt.Color(249, 249, 249));
+        Button8.setBackground(new java.awt.Color(51, 51, 51));
         Button8.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button8.setForeground(new java.awt.Color(255, 255, 255));
         Button8.setText("8");
         Button8.setMaximumSize(new java.awt.Dimension(60, 104));
         Button8.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -474,11 +489,11 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        TimesButton.setBackground(new java.awt.Color(255, 160, 76));
+        TimesButton.setBackground(new java.awt.Color(51, 51, 51));
         TimesButton.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         TimesButton.setForeground(new java.awt.Color(255, 255, 255));
         TimesButton.setText("*");
-        TimesButton.setBorder(null);
+        TimesButton.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 255, 255))); // NOI18N
         TimesButton.setMaximumSize(new java.awt.Dimension(60, 104));
         TimesButton.setMinimumSize(new java.awt.Dimension(60, 104));
         TimesButton.setPreferredSize(new java.awt.Dimension(60, 104));
@@ -488,8 +503,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button6.setBackground(new java.awt.Color(249, 249, 249));
+        Button6.setBackground(new java.awt.Color(51, 51, 51));
         Button6.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button6.setForeground(new java.awt.Color(255, 255, 255));
         Button6.setText("6");
         Button6.setMaximumSize(new java.awt.Dimension(60, 104));
         Button6.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -500,8 +516,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button3.setBackground(new java.awt.Color(249, 249, 249));
+        Button3.setBackground(new java.awt.Color(51, 51, 51));
         Button3.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button3.setForeground(new java.awt.Color(255, 255, 255));
         Button3.setText("3");
         Button3.setMaximumSize(new java.awt.Dimension(60, 104));
         Button3.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -512,8 +529,9 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button9.setBackground(new java.awt.Color(249, 249, 249));
+        Button9.setBackground(new java.awt.Color(51, 51, 51));
         Button9.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        Button9.setForeground(new java.awt.Color(255, 255, 255));
         Button9.setText("9");
         Button9.setMaximumSize(new java.awt.Dimension(60, 104));
         Button9.setMinimumSize(new java.awt.Dimension(60, 104));
@@ -524,11 +542,11 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        EqualsButton.setBackground(new java.awt.Color(255, 160, 76));
+        EqualsButton.setBackground(new java.awt.Color(51, 51, 255));
         EqualsButton.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         EqualsButton.setForeground(new java.awt.Color(255, 255, 255));
         EqualsButton.setText("=");
-        EqualsButton.setBorder(null);
+        EqualsButton.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 255, 255))); // NOI18N
         EqualsButton.setMaximumSize(new java.awt.Dimension(60, 104));
         EqualsButton.setMinimumSize(new java.awt.Dimension(60, 104));
         EqualsButton.setOpaque(true);
@@ -539,11 +557,11 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        MinusButton.setBackground(new java.awt.Color(255, 160, 76));
+        MinusButton.setBackground(new java.awt.Color(51, 51, 51));
         MinusButton.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         MinusButton.setForeground(new java.awt.Color(255, 255, 255));
         MinusButton.setText("-");
-        MinusButton.setBorder(null);
+        MinusButton.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 255, 255))); // NOI18N
         MinusButton.setMaximumSize(new java.awt.Dimension(60, 104));
         MinusButton.setMinimumSize(new java.awt.Dimension(60, 104));
         MinusButton.setPreferredSize(new java.awt.Dimension(60, 104));
@@ -553,11 +571,11 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        PlusButton.setBackground(new java.awt.Color(255, 160, 76));
+        PlusButton.setBackground(new java.awt.Color(51, 51, 51));
         PlusButton.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         PlusButton.setForeground(new java.awt.Color(255, 255, 255));
         PlusButton.setText("+");
-        PlusButton.setBorder(null);
+        PlusButton.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 255, 255))); // NOI18N
         PlusButton.setMaximumSize(new java.awt.Dimension(60, 104));
         PlusButton.setMinimumSize(new java.awt.Dimension(60, 104));
         PlusButton.setPreferredSize(new java.awt.Dimension(60, 104));
@@ -568,8 +586,9 @@ public class calcMainFrame extends javax.swing.JFrame {
         });
 
         resultDisplay.setEditable(false);
-        resultDisplay.setBackground(new java.awt.Color(252, 255, 255));
+        resultDisplay.setBackground(new java.awt.Color(51, 51, 51));
         resultDisplay.setFont(new java.awt.Font("Arial", 0, 20)); // NOI18N
+        resultDisplay.setForeground(new java.awt.Color(255, 255, 255));
         resultDisplay.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         resultDisplay.setBorder(null);
 
@@ -694,7 +713,35 @@ public class calcMainFrame extends javax.swing.JFrame {
         });
         ThemeMenu.add(DefaultThemeButton);
 
+        DarkThemeMenu.setText("Dark");
+        DarkThemeMenu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                DarkThemeMenuActionPerformed(evt);
+            }
+        });
+        ThemeMenu.add(DarkThemeMenu);
+
         editMenu.add(ThemeMenu);
+
+        LookAndFeelMenu.setText("Look And Feel");
+
+        MetalMenuButton.setText("Metal");
+        MetalMenuButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MetalMenuButtonActionPerformed(evt);
+            }
+        });
+        LookAndFeelMenu.add(MetalMenuButton);
+
+        NimbusMenuButton.setText("Nimbus");
+        NimbusMenuButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NimbusMenuButtonActionPerformed(evt);
+            }
+        });
+        LookAndFeelMenu.add(NimbusMenuButton);
+
+        editMenu.add(LookAndFeelMenu);
 
         MenuBar.add(editMenu);
 
@@ -716,7 +763,6 @@ public class calcMainFrame extends javax.swing.JFrame {
 
 
     private void Button1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button1ActionPerformed
-        // TODO add your handling code here:
 
         setFormattedDisplay(getTextFieldEntry() + "1");
 
@@ -728,7 +774,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
 
     private void Button2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button2ActionPerformed
-        // TODO add your handling code here:
+
         setFormattedDisplay(getTextFieldEntry() + "2");
 
         performCalculationButton("");
@@ -737,7 +783,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_Button2ActionPerformed
 
     private void Button3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button3ActionPerformed
-        // TODO add your handling code here:
+
         setFormattedDisplay(getTextFieldEntry() + "3");
 
         performCalculationButton("");
@@ -746,7 +792,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_Button3ActionPerformed
 
     private void Button4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button4ActionPerformed
-        // TODO add your handling code here:
+
         setFormattedDisplay(getTextFieldEntry() + "4");
 
         performCalculationButton("");
@@ -755,7 +801,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_Button4ActionPerformed
 
     private void Button5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button5ActionPerformed
-        // TODO add your handling code here:
+
         setFormattedDisplay(getTextFieldEntry() + "5");
 
         performCalculationButton("");
@@ -764,7 +810,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_Button5ActionPerformed
 
     private void Button7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button7ActionPerformed
-        // TODO add your handling code here:
+
         setFormattedDisplay(getTextFieldEntry() + "7");
 
         performCalculationButton("");
@@ -773,7 +819,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_Button7ActionPerformed
 
     private void Button8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button8ActionPerformed
-        // TODO add your handling code here:
+
         setFormattedDisplay(getTextFieldEntry() + "8");
 
         performCalculationButton("");
@@ -782,7 +828,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_Button8ActionPerformed
 
     private void Button9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button9ActionPerformed
-        // TODO add your handling code here:
+
         setFormattedDisplay(getTextFieldEntry() + "9");
 
         performCalculationButton("");
@@ -791,7 +837,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_Button9ActionPerformed
 
     private void Button0ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Button0ActionPerformed
-        // TODO add your handling code here:
+
         setFormattedDisplay(getTextFieldEntry() + "0");
 
         performCalculationButton("");
@@ -800,7 +846,6 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_Button0ActionPerformed
 
     private void PeriodButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PeriodButtonActionPerformed
-        // TODO add your handling code here:
 
         if (displayTextField.getText().replace(",", "").equals("0")) {
             setFormattedDisplay("0.");
@@ -893,7 +938,6 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_ClearButtonActionPerformed
 
     private void aboutMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aboutMenuActionPerformed
-        // TODO add your handling code here:
 
         JOptionPane.showInternalMessageDialog(null, "Marco Lecona 2024-2025", "Program By", 1);
 
@@ -932,6 +976,24 @@ public class calcMainFrame extends javax.swing.JFrame {
 
 
     }//GEN-LAST:event_DefaultThemeButtonActionPerformed
+
+    private void DarkThemeMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DarkThemeMenuActionPerformed
+
+        Themes themes = new Themes(this);
+        themes.DarkTheme();
+
+    }//GEN-LAST:event_DarkThemeMenuActionPerformed
+
+    private void MetalMenuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MetalMenuButtonActionPerformed
+
+        applyLookAndFeel("Metal");
+
+    }//GEN-LAST:event_MetalMenuButtonActionPerformed
+
+    private void NimbusMenuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NimbusMenuButtonActionPerformed
+        
+        applyLookAndFeel("Nimbus");
+    }//GEN-LAST:event_NimbusMenuButtonActionPerformed
 
     public void Calculate(boolean isPercentage) {
 
@@ -1254,6 +1316,23 @@ public class calcMainFrame extends javax.swing.JFrame {
         displayTextField.setText(formatDisplayWithCommas(clean));
     }
 
+    private void applyLookAndFeel(String lafName) {
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if (lafName.equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    javax.swing.SwingUtilities.updateComponentTreeUI(this);
+                    this.pack(); // optional: keeps layout clean if borders/padding change
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException
+                | javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(calcMainFrame.class.getName())
+                    .log(java.util.logging.Level.SEVERE, null, ex);
+        }
+    }
+
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -1262,7 +1341,7 @@ public class calcMainFrame extends javax.swing.JFrame {
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Windows".equals(info.getName())) {
+                if ("Nimbus".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
@@ -1299,11 +1378,15 @@ public class calcMainFrame extends javax.swing.JFrame {
     private javax.swing.JButton Button8;
     private javax.swing.JButton Button9;
     private javax.swing.JButton ClearButton;
+    private javax.swing.JMenuItem DarkThemeMenu;
     private javax.swing.JMenuItem DefaultThemeButton;
     private javax.swing.JButton DivisionButton;
     private javax.swing.JButton EqualsButton;
+    private javax.swing.JMenu LookAndFeelMenu;
     private javax.swing.JMenuBar MenuBar;
+    private javax.swing.JMenuItem MetalMenuButton;
     private javax.swing.JButton MinusButton;
+    private javax.swing.JMenuItem NimbusMenuButton;
     private javax.swing.JButton PercentButton;
     private javax.swing.JButton PeriodButton;
     private javax.swing.JButton PlusButton;
