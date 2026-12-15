@@ -5,32 +5,32 @@
             <url>src/calcPackage/calcMainFrame.java</url>
             <bookmark id="6">
                 <name>displayTextFieldKeyReleased</name>
-                <line>992</line>
+                <line>989</line>
                 <key/>
             </bookmark>
             <bookmark id="2">
                 <name>Calculate</name>
-                <line>1064</line>
+                <line>1060</line>
                 <key/>
             </bookmark>
             <bookmark id="1">
                 <name>processNumber</name>
-                <line>1132</line>
+                <line>1128</line>
                 <key/>
             </bookmark>
             <bookmark id="3">
                 <name>getKeyDisplay</name>
-                <line>1322</line>
+                <line>1318</line>
                 <key/>
             </bookmark>
             <bookmark id="4">
                 <name>getButtonDisplay</name>
-                <line>1324</line>
+                <line>1320</line>
                 <key/>
             </bookmark>
             <bookmark id="5">
                 <name>performCalculationButton</name>
-                <line>1324</line>
+                <line>1320</line>
                 <key/>
             </bookmark>
         </file>

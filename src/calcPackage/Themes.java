@@ -144,4 +144,44 @@ public class Themes {
             calFrame.getMainPanelCalc().setBackground(new Color(51, 51, 51));
         }
     }
+
+    public void casioTheme() {
+
+        String lafName = UIManager.getLookAndFeel() != null ? UIManager.getLookAndFeel().getName() : "";
+        boolean isNimbus = "Nimbus".equals(lafName);
+
+        // Display fields: light blue-gray background [218, 229, 232] with black [0, 0, 0] text
+        changeTextFieldPropertiesUI(calFrame.getDisplayTextField(), 215, 228, 219, Color.BLACK);
+        changeTextFieldPropertiesUI(calFrame.getResultDisplay(), 215, 228, 219, Color.BLACK);
+
+        // Clear and Backspace buttons: rose/pink [223, 158, 166]
+        changeButtonPropertiesUI(calFrame.getClearButton(), 223, 158, 166, Color.WHITE, isNimbus);
+        changeButtonPropertiesUI(calFrame.getBackspaceButton(), 223, 158, 166, Color.WHITE, isNimbus);
+
+        // All other number buttons and signs: slate gray [164, 170, 186]
+        changeButtonPropertiesUI(calFrame.getButton0(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getButton1(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getButton2(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getButton3(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getButton4(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getButton5(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getButton6(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getButton7(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getButton8(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getButton9(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getPeriodButton(), 164, 170, 186, Color.WHITE, false);
+
+        changeButtonPropertiesUI(calFrame.getPercentButton(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getDivisionButton(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getTimesButton(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getMinusButton(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getPlusButton(), 164, 170, 186, Color.WHITE, false);
+        changeButtonPropertiesUI(calFrame.getEqualsButton(), 164, 170, 186, Color.WHITE, isNimbus);
+
+        if (calFrame.getMainPanelCalc() != null) {
+            calFrame.getMainPanelCalc().setOpaque(true);
+            calFrame.getMainPanelCalc().setBackground(new Color(72, 104, 132));
+        }
+
+    }
 }

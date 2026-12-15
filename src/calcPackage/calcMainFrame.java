@@ -265,9 +265,8 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     public calcMainFrame() {
         initComponents();
-        
-        applyLookAndFeel("Windows");
 
+        applyLookAndFeel("Windows");
     }
 
     /**
@@ -310,6 +309,7 @@ public class calcMainFrame extends javax.swing.JFrame {
         ThemeMenu = new javax.swing.JMenu();
         DefaultThemeButton = new javax.swing.JMenuItem();
         DarkThemeMenu = new javax.swing.JMenuItem();
+        CasioThemeMenu = new javax.swing.JMenuItem();
         LookAndFeelMenu = new javax.swing.JMenu();
         MetalMenuButton = new javax.swing.JMenuItem();
         NimbusMenuButton = new javax.swing.JMenuItem();
@@ -320,12 +320,11 @@ public class calcMainFrame extends javax.swing.JFrame {
         setTitle("Calc");
         setResizable(false);
 
-        mainPanelCalc.setBackground(new java.awt.Color(51, 51, 51));
+        mainPanelCalc.setBackground(new java.awt.Color(66, 64, 85));
 
         displayTextField.setEditable(false);
-        displayTextField.setBackground(new java.awt.Color(51, 51, 51));
-        displayTextField.setFont(new java.awt.Font("Arial", 0, 36)); // NOI18N
-        displayTextField.setForeground(new java.awt.Color(255, 255, 255));
+        displayTextField.setBackground(new java.awt.Color(215, 228, 219));
+        displayTextField.setFont(new java.awt.Font("Seven Segment", 0, 36)); // NOI18N
         displayTextField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         displayTextField.setText("0");
         displayTextField.setBorder(null);
@@ -335,7 +334,7 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button4.setBackground(new java.awt.Color(51, 51, 51));
+        Button4.setBackground(new java.awt.Color(164, 170, 186));
         Button4.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         Button4.setForeground(new java.awt.Color(255, 255, 255));
         Button4.setText("4");
@@ -348,7 +347,7 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        BackspaceButton.setBackground(new java.awt.Color(51, 51, 51));
+        BackspaceButton.setBackground(new java.awt.Color(223, 158, 166));
         BackspaceButton.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         BackspaceButton.setForeground(new java.awt.Color(255, 255, 255));
         BackspaceButton.setText("←");
@@ -362,7 +361,7 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button7.setBackground(new java.awt.Color(51, 51, 51));
+        Button7.setBackground(new java.awt.Color(164, 170, 186));
         Button7.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         Button7.setForeground(new java.awt.Color(255, 255, 255));
         Button7.setText("7");
@@ -401,7 +400,7 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        ClearButton.setBackground(new java.awt.Color(255, 102, 0));
+        ClearButton.setBackground(new java.awt.Color(223, 158, 166));
         ClearButton.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         ClearButton.setForeground(new java.awt.Color(255, 255, 255));
         ClearButton.setText("C");
@@ -482,7 +481,7 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button8.setBackground(new java.awt.Color(51, 51, 51));
+        Button8.setBackground(new java.awt.Color(164, 170, 186));
         Button8.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         Button8.setForeground(new java.awt.Color(255, 255, 255));
         Button8.setText("8");
@@ -535,7 +534,7 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        Button9.setBackground(new java.awt.Color(51, 51, 51));
+        Button9.setBackground(new java.awt.Color(164, 170, 186));
         Button9.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         Button9.setForeground(new java.awt.Color(255, 255, 255));
         Button9.setText("9");
@@ -593,9 +592,8 @@ public class calcMainFrame extends javax.swing.JFrame {
         });
 
         resultDisplay.setEditable(false);
-        resultDisplay.setBackground(new java.awt.Color(51, 51, 51));
-        resultDisplay.setFont(new java.awt.Font("Arial", 0, 20)); // NOI18N
-        resultDisplay.setForeground(new java.awt.Color(255, 255, 255));
+        resultDisplay.setBackground(new java.awt.Color(215, 228, 219));
+        resultDisplay.setFont(new java.awt.Font("Seven Segment", 0, 20)); // NOI18N
         resultDisplay.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         resultDisplay.setBorder(null);
 
@@ -728,6 +726,14 @@ public class calcMainFrame extends javax.swing.JFrame {
         });
         ThemeMenu.add(DarkThemeMenu);
 
+        CasioThemeMenu.setText("Casio");
+        CasioThemeMenu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CasioThemeMenuActionPerformed(evt);
+            }
+        });
+        ThemeMenu.add(CasioThemeMenu);
+
         editMenu.add(ThemeMenu);
 
         LookAndFeelMenu.setText("Look And Feel");
@@ -757,11 +763,6 @@ public class calcMainFrame extends javax.swing.JFrame {
         LookAndFeelMenu.add(WindowsMenuButton);
 
         FlatLafMenuButton.setText("FlatLafLight");
-        FlatLafMenuButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                FlatLafMenuButtonActionPerformed(evt);
-            }
-        });
         LookAndFeelMenu.add(FlatLafMenuButton);
 
         editMenu.add(LookAndFeelMenu);
@@ -1026,10 +1027,11 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     }//GEN-LAST:event_WindowsMenuButtonActionPerformed
 
-    private void FlatLafMenuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FlatLafMenuButtonActionPerformed
+    private void CasioThemeMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CasioThemeMenuActionPerformed
 
-        applyLookAndFeel("FlatLaf Light");
-    }//GEN-LAST:event_FlatLafMenuButtonActionPerformed
+        Themes themes = new Themes(this);
+        themes.casioTheme();
+    }//GEN-LAST:event_CasioThemeMenuActionPerformed
 
     public void Calculate(boolean isPercentage) {
 
@@ -1426,6 +1428,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     private javax.swing.JButton Button7;
     private javax.swing.JButton Button8;
     private javax.swing.JButton Button9;
+    private javax.swing.JMenuItem CasioThemeMenu;
     private javax.swing.JButton ClearButton;
     private javax.swing.JMenuItem DarkThemeMenu;
     private javax.swing.JMenuItem DefaultThemeButton;
