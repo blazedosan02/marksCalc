@@ -22,6 +22,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
@@ -32,7 +33,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     String basiCalculationRegex = "[-]*\\d+(\\.\\d+)?+[+-\\/*]\\d+(\\.\\d+)?+";
 
-    String lookAndFeel = "Metal";
+    private String activeTheme = "Default";
 
     public String getBasiCalculationRegex() {
         return basiCalculationRegex;
@@ -264,6 +265,9 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     public calcMainFrame() {
         initComponents();
+        
+        applyLookAndFeel("Windows");
+
     }
 
     /**
@@ -309,6 +313,8 @@ public class calcMainFrame extends javax.swing.JFrame {
         LookAndFeelMenu = new javax.swing.JMenu();
         MetalMenuButton = new javax.swing.JMenuItem();
         NimbusMenuButton = new javax.swing.JMenuItem();
+        WindowsMenuButton = new javax.swing.JMenuItem();
+        FlatLafMenuButton = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Calc");
@@ -547,6 +553,7 @@ public class calcMainFrame extends javax.swing.JFrame {
         EqualsButton.setForeground(new java.awt.Color(255, 255, 255));
         EqualsButton.setText("=");
         EqualsButton.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 255, 255))); // NOI18N
+        EqualsButton.setBorderPainted(false);
         EqualsButton.setMaximumSize(new java.awt.Dimension(60, 104));
         EqualsButton.setMinimumSize(new java.awt.Dimension(60, 104));
         EqualsButton.setOpaque(true);
@@ -740,6 +747,22 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
         LookAndFeelMenu.add(NimbusMenuButton);
+
+        WindowsMenuButton.setText("Windows");
+        WindowsMenuButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                WindowsMenuButtonActionPerformed(evt);
+            }
+        });
+        LookAndFeelMenu.add(WindowsMenuButton);
+
+        FlatLafMenuButton.setText("FlatLafLight");
+        FlatLafMenuButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                FlatLafMenuButtonActionPerformed(evt);
+            }
+        });
+        LookAndFeelMenu.add(FlatLafMenuButton);
 
         editMenu.add(LookAndFeelMenu);
 
@@ -969,6 +992,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     }//GEN-LAST:event_BackspaceButtonActionPerformed
 
+
     private void DefaultThemeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DefaultThemeButtonActionPerformed
 
         Themes themes = new Themes(this);
@@ -991,9 +1015,21 @@ public class calcMainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_MetalMenuButtonActionPerformed
 
     private void NimbusMenuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NimbusMenuButtonActionPerformed
-        
+
         applyLookAndFeel("Nimbus");
     }//GEN-LAST:event_NimbusMenuButtonActionPerformed
+
+    private void WindowsMenuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WindowsMenuButtonActionPerformed
+
+        SwingUtilities.updateComponentTreeUI(this);
+        applyLookAndFeel("Windows");
+
+    }//GEN-LAST:event_WindowsMenuButtonActionPerformed
+
+    private void FlatLafMenuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FlatLafMenuButtonActionPerformed
+
+        applyLookAndFeel("FlatLaf Light");
+    }//GEN-LAST:event_FlatLafMenuButtonActionPerformed
 
     public void Calculate(boolean isPercentage) {
 
@@ -1322,7 +1358,20 @@ public class calcMainFrame extends javax.swing.JFrame {
                 if (lafName.equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     javax.swing.SwingUtilities.updateComponentTreeUI(this);
-                    this.pack(); // optional: keeps layout clean if borders/padding change
+
+                    // Re-apply active theme after LAF change so colors/text contrast stay intact
+                    Themes themes = new Themes(this);
+                    if ("Dark".equals(activeTheme)) {
+                        themes.DarkTheme();
+                    } else {
+                        themes.DefaultTheme();
+                    }
+
+                    // Keep display fields borderless/clean after LAF switch
+                    displayTextField.setBorder(null);
+                    resultDisplay.setBorder(null);
+
+                    this.pack();
                     break;
                 }
             }
@@ -1341,7 +1390,7 @@ public class calcMainFrame extends javax.swing.JFrame {
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
+                if ("Metal".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
@@ -1382,6 +1431,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     private javax.swing.JMenuItem DefaultThemeButton;
     private javax.swing.JButton DivisionButton;
     private javax.swing.JButton EqualsButton;
+    private javax.swing.JMenuItem FlatLafMenuButton;
     private javax.swing.JMenu LookAndFeelMenu;
     private javax.swing.JMenuBar MenuBar;
     private javax.swing.JMenuItem MetalMenuButton;
@@ -1392,6 +1442,7 @@ public class calcMainFrame extends javax.swing.JFrame {
     private javax.swing.JButton PlusButton;
     private javax.swing.JMenu ThemeMenu;
     private javax.swing.JButton TimesButton;
+    private javax.swing.JMenuItem WindowsMenuButton;
     private javax.swing.JMenuItem aboutMenu;
     private javax.swing.JTextField displayTextField;
     private javax.swing.JMenu editMenu;
