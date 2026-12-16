@@ -1,6 +1,7 @@
 package calcPackage;
 
 import java.awt.Color;
+import java.awt.Font;
 import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
@@ -11,6 +12,19 @@ public class Themes {
 
     public Themes(calcMainFrame frame) {
         this.calFrame = frame;
+    }
+
+    private Font loadCasioFont(float size) {
+        try ( java.io.InputStream is = Themes.class.getResourceAsStream("/fonts/Seven Segment.ttf")) {
+            if (is == null) {
+                return new Font("Arial", Font.PLAIN, Math.round(size));
+            }
+            Font baseFont = Font.createFont(Font.TRUETYPE_FONT, is);
+            java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(baseFont);
+            return baseFont.deriveFont(size);
+        } catch (Exception ex) {
+            return new Font("Arial", Font.PLAIN, Math.round(size));
+        }
     }
 
     public void changeTextFieldPropertiesUI(JTextField field, int r, int g, int b, Color clr) {
@@ -72,6 +86,10 @@ public class Themes {
         // white button text from washing out against a light native surface.
         boolean accentFlat = isNimbus && !isWindows;
         Color accentText = Color.WHITE;
+        
+         //Set Fonts
+        calFrame.getDisplayTextField().setFont(new java.awt.Font("Arial", 0, 36));
+        calFrame.getResultDisplay().setFont(new java.awt.Font("Arial", 0, 20));
 
         changeTextFieldPropertiesUI(calFrame.getDisplayTextField(), 255, 255, 255, Color.BLACK);
         changeTextFieldPropertiesUI(calFrame.getResultDisplay(), 255, 255, 255, Color.BLACK);
@@ -110,6 +128,10 @@ public class Themes {
     public void DarkTheme() {
         String lafName = UIManager.getLookAndFeel() != null ? UIManager.getLookAndFeel().getName() : "";
         boolean isNimbus = "Nimbus".equals(lafName);
+
+        //Set Fonts
+        calFrame.getDisplayTextField().setFont(new java.awt.Font("Arial", 0, 36));
+        calFrame.getResultDisplay().setFont(new java.awt.Font("Arial", 0, 20));
 
         changeTextFieldPropertiesUI(calFrame.getDisplayTextField(), 51, 51, 51, Color.WHITE);
         changeTextFieldPropertiesUI(calFrame.getResultDisplay(), 51, 51, 51, Color.WHITE);
@@ -150,13 +172,17 @@ public class Themes {
         String lafName = UIManager.getLookAndFeel() != null ? UIManager.getLookAndFeel().getName() : "";
         boolean isNimbus = "Nimbus".equals(lafName);
 
+        //Set Fonts
+        calFrame.getDisplayTextField().setFont(new java.awt.Font("Seven Segment", 0, 40));
+        calFrame.getResultDisplay().setFont(new java.awt.Font("Seven Segment", 0, 30));
+
         // Display fields: light blue-gray background [218, 229, 232] with black [0, 0, 0] text
         changeTextFieldPropertiesUI(calFrame.getDisplayTextField(), 215, 228, 219, Color.BLACK);
         changeTextFieldPropertiesUI(calFrame.getResultDisplay(), 215, 228, 219, Color.BLACK);
 
         // Clear and Backspace buttons: rose/pink [223, 158, 166]
-        changeButtonPropertiesUI(calFrame.getClearButton(), 223, 158, 166, Color.WHITE, isNimbus);
-        changeButtonPropertiesUI(calFrame.getBackspaceButton(), 223, 158, 166, Color.WHITE, isNimbus);
+        changeButtonPropertiesUI(calFrame.getClearButton(), 255, 114, 166, Color.WHITE, isNimbus);
+        changeButtonPropertiesUI(calFrame.getBackspaceButton(), 255, 114, 166, Color.WHITE, isNimbus);
 
         // All other number buttons and signs: slate gray [164, 170, 186]
         changeButtonPropertiesUI(calFrame.getButton0(), 164, 170, 186, Color.WHITE, false);

@@ -314,7 +314,6 @@ public class calcMainFrame extends javax.swing.JFrame {
         MetalMenuButton = new javax.swing.JMenuItem();
         NimbusMenuButton = new javax.swing.JMenuItem();
         WindowsMenuButton = new javax.swing.JMenuItem();
-        FlatLafMenuButton = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Calc");
@@ -324,7 +323,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
         displayTextField.setEditable(false);
         displayTextField.setBackground(new java.awt.Color(215, 228, 219));
-        displayTextField.setFont(new java.awt.Font("Seven Segment", 0, 36)); // NOI18N
+        displayTextField.setFont(new java.awt.Font("Arial", 0, 36)); // NOI18N
         displayTextField.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         displayTextField.setText("0");
         displayTextField.setBorder(null);
@@ -400,7 +399,7 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
 
-        ClearButton.setBackground(new java.awt.Color(223, 158, 166));
+        ClearButton.setBackground(new java.awt.Color(255, 114, 164));
         ClearButton.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         ClearButton.setForeground(new java.awt.Color(255, 255, 255));
         ClearButton.setText("C");
@@ -593,7 +592,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
         resultDisplay.setEditable(false);
         resultDisplay.setBackground(new java.awt.Color(215, 228, 219));
-        resultDisplay.setFont(new java.awt.Font("Seven Segment", 0, 20)); // NOI18N
+        resultDisplay.setFont(new java.awt.Font("Arial", 0, 20)); // NOI18N
         resultDisplay.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         resultDisplay.setBorder(null);
 
@@ -761,9 +760,6 @@ public class calcMainFrame extends javax.swing.JFrame {
             }
         });
         LookAndFeelMenu.add(WindowsMenuButton);
-
-        FlatLafMenuButton.setText("FlatLafLight");
-        LookAndFeelMenu.add(FlatLafMenuButton);
 
         editMenu.add(LookAndFeelMenu);
 
@@ -1434,7 +1430,6 @@ public class calcMainFrame extends javax.swing.JFrame {
     private javax.swing.JMenuItem DefaultThemeButton;
     private javax.swing.JButton DivisionButton;
     private javax.swing.JButton EqualsButton;
-    private javax.swing.JMenuItem FlatLafMenuButton;
     private javax.swing.JMenu LookAndFeelMenu;
     private javax.swing.JMenuBar MenuBar;
     private javax.swing.JMenuItem MetalMenuButton;
