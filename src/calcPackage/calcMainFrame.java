@@ -959,7 +959,7 @@ public class calcMainFrame extends javax.swing.JFrame {
 
     private void aboutMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_aboutMenuActionPerformed
 
-        JOptionPane.showInternalMessageDialog(null, "Marco Lecona 2024-2025", "Program By", 1);
+        JOptionPane.showInternalMessageDialog(null, "Marco Lecona 2024-2026", "Program By", 1);
 
     }//GEN-LAST:event_aboutMenuActionPerformed
 
@@ -1093,7 +1093,7 @@ public class calcMainFrame extends javax.swing.JFrame {
             case '/' -> {
                 //Check if there is a period after the 0
                 if (operand2.compareTo(BigDecimal.ZERO) == 0) {
-                    resultDisplay.setText("Undefined");
+                    resultDisplay.setText("T1M3 P4R4D0X");
                     return;
                 }
                 result = operand1.divide(operand2, 2, RoundingMode.HALF_DOWN);
